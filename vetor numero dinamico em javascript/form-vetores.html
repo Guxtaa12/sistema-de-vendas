@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="vetor.css"> 
+    <title>Sistema de Gerenciamento de Vendas Premium</title>
+</head>
+<body>
+    <div class="container">
+        <h1>
+            <span style="font-size: 1.2em;">📈</span> 
+            Gestão de Vendas
+        </h1>
+        
+        <!-- Formulário -->
+        <div class="form-group">
+            <label for="vendedor">Nome do Vendedor</label>
+            <input type="text" id="vendedor" placeholder="Ex: João da Silva">
+        </div>
+
+        <div class="form-group">
+            <label for="valor">Valor Bruto da Venda (R$)</label>
+            <input type="number" id="valor" placeholder="Ex: 1500.50" step="0.01">
+        </div>
+
+        <!-- Botões -->
+        <div class="button-group">
+            <button class="btn-adicionar" id="btnAdicionar">
+                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                Cadastrar Venda
+            </button>
+            <button class="btn-remover-ultimo" id="btnRemoverUltimo">
+                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"></path></svg>
+                Remover Último
+            </button>
+            <button class="btn-limpar" id="btnLimparTudo">
+                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                Limpar Tudo
+            </button>
+        </div>
+
+        <!-- Tabela de valores -->
+        <div class="lista-container">
+            <div class="lista-titulo">
+                <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                Registros Atuais
+            </div>
+            
+            <div class="table-responsive">
+                <table id="tabelaVendas" class="tabela-escondida">
+                    <thead>
+                        <tr>
+                            <th>Nº</th>
+                            <th>Vendedor</th>
+                            <th>Valor Bruto</th>
+                            <th>Valor Líquido (-10%)</th>
+                            <th>Registro</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaCorpo">
+                        <!-- Linhas geradas via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="mensagemVazia" class="vazio">
+                <span>Nenhuma venda registrada ainda.</span>
+                <span style="font-size: 14px; opacity: 0.7;">Preencha o formulário acima para começar.</span>
+            </div>
+        </div>
+
+        <!-- Informações de Rodapé -->
+        <div class="info" id="info">
+            <span>📊 Status do Sistema</span>
+            <span id="totalVendasTexto">Total de vendas: 0</span>
+        </div>
+    </div>
+
+   <script src="vetor.js"></script>
+</body>
+</html>
